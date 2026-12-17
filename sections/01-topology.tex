@@ -2,7 +2,7 @@
 The least amount of structure we can have in a spacetime theory is a topology. So we shall define it.
 
 \begin{definition}
-    Let $M$ be a set. A topology $\mathcal{O}$ is defined as a set $\mathcal{O} \subseteq \mathcal{P}(M)$\footnote{$\mathcal{P}(M)$ is called the superset of $M$, which is the set containing all the subsets of $M$.} satisfying
+    Let $M$ be a set. A topology $\mathcal{O}$ is defined as a set $\mathcal{O} \subseteq \mathcal{P}(M)$\footnote{$\mathcal{P}(M)$ is called the power set of $M$, which is the set containing all the subsets of $M$.} satisfying
     \begin{itemize}
         \item[i.] $\varnothing \in \mathcal{O}$, and $M \in \mathcal{O}$
         \item[ii.] $\forall \; V, U \in \mathcal{O} \Rightarrow V \cap U \in \mathcal{O}$
@@ -35,7 +35,7 @@ This example shows that although there are many sets $\mathcal{O} \subseteq \mat
 \begin{example}
 There are two topologies that can be created over any set $M$. They are:
 \begin{enumerate}
-    \item $\mathcal{O}_{\text{discrete}} := \{\varnothing, \mathcal{P}(M) \}$
+    \item $\mathcal{O}_{\text{discrete}} := \mathcal{P}(M)$
     \item $\mathcal{O}_{\text{chaotic}} := \{\varnothing, M \}$.
 \end{enumerate}
     \qedwhite

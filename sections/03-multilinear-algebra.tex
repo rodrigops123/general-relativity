@@ -92,7 +92,7 @@ Next, a theorem:
     \]
     Then 
     \[
-        \phi \circ \psi : V \longrightarrow U
+        \psi \circ \phi : V \longrightarrow U
     \] 
     is linear.
 \end{theorem}
@@ -197,9 +197,9 @@ Now, an example of a tensor.
     \qedwhite
 \end{example}
 
-A nice piece of information is that vector and covectors are themselves tensors. The first result for covectors is immediate: $\phi \in V^* \Longleftrightarrow \phi : V \xlongrightarrow[]{\sim} \mathbb{R}$, then it is immediate that $\phi$ is a $(1,0)$-tensor.
+A nice piece of information is that vector and covectors are themselves tensors. The first result for covectors is immediate: $\phi \in V^* \Longleftrightarrow \phi : V \xlongrightarrow[]{\sim} \mathbb{R}$, then it is immediate that $\phi$ is a $(0,1)$-tensor.
 
-Now, for the vector, we have $v \in V = (V^*)^* \Longleftrightarrow v : V^* \xlongrightarrow[]{\sim} \mathbb{R}$, so $v$ is a $(0,1)$-tensor. Notice that the equality casually thrown there $V = (V^*)^*$ is not trivial at all, and only works for finite dimensional vector spaces. Of course we still don't know what a dimension is, but we can define it when we talk about a vector basis.
+Now, for the vector, we have $v \in V = (V^*)^* \Longleftrightarrow v : V^* \xlongrightarrow[]{\sim} \mathbb{R}$, so $v$ is a $(1,0)$-tensor. Notice that the equality casually thrown there $V = (V^*)^*$ is not trivial at all, and only works for finite dimensional vector spaces. Of course we still don't know what a dimension is, but we can define it when we talk about a vector basis.
 
 \subsection{Bases}
 Basis are not very good for you. When you introduce a basis into your calculations, every result you obtain in conditioned to this basis. It means that when you choose a basis, you make an absolutely massive choice and collapse it into one: the basis you have chosen. This situation is very similar with choosing a chart for your topological space. With that being said, let's talk about basis.
