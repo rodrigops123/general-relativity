@@ -1,0 +1,288 @@
+\section{Multilinear Algebra}
+It's not the case that we will equip our spacetime set with a vector space structure. Indeed, we have so far equipped it with a space topology structure. However, the tangent spaces (which shall be defined in its moment) $T_p M$ to a smooth manifold associated with a set $M$ has a vector space structure. And all the underlying vector and tensor manipulation done in General Relativity is done actually within this space. Long story short: we are going to talk about tensors now. But first, we need to define what a vector space is.
+
+\subsection{Vector Spaces}
+We shall promptly start with its definition.
+
+\begin{definition}
+    A $\mathbb{R}$-vector space $(V, \oplus, \odot)$ is a tuple with a set $V$, and two operations
+    \begin{align*}
+        \oplus : V \times V \longrightarrow V, \\
+        \odot : \mathbb{R} \times V \longrightarrow V,
+    \end{align*}
+    such that these operations satisfy:
+    \begin{itemize}
+        \item[i.]  $v \oplus w = w \oplus v$, $\forall \; v, w \in V$
+        \item[ii.] $(u \oplus v) \oplus w = u \oplus (v \oplus w)$, $\forall \; v, w, u \in V$
+        \item[iii.] $\exists \; 0 \in V: \forall \; v \in V: v\oplus0=v$
+        \item[iv.] $\forall \; v \in V: \exists \; (-v) \in V: v \oplus (-v) = 0$
+        \item[v.] $\lambda \odot (\mu \odot v) = (\lambda \cdot \mu) \odot v$, $\forall \; \lambda, \mu \in \mathbb{R}$
+        \item[vi.] $(\lambda + \mu) \odot v = \lambda \odot v + \mu \odot v$, $\forall \; \lambda, \mu \in \mathbb{R}$, $\forall \; v \in V$
+        \item[vii.] $\lambda \odot (v + w) = \lambda \odot v + \lambda \odot w$, $\forall \; \lambda \in \mathbb{R}$, $\forall \; v, w \in V$
+        \item[viii.] $1 \odot v = v$, $\forall v \in V$
+    \end{itemize}
+\end{definition}
+
+Notice that there is a clear distinction between the sum on the real numbers $+$ from the sum in the vector space $\oplus$; and the multiplication on the real numbers $\cdot$ and the multiplication in the vector space $\odot$. When elements from the real numbers interact between them, we have to use ordinary sum and multiplication. However, when they interact with a vector, then the structure defined within the vector space is needed. 
+
+\begin{remark}
+    The elements of a vector space is often referred to, informally, as a vector. It is important to notice that a set is not a vector space: it is necessary to define the operations $\oplus$ and $\odot$ such that it obeys the definition given above. 
+\end{remark}
+
+\begin{example}
+    Let $P:=\left\{ p: [-1, +1] \longrightarrow \mathbb{R} \Big| p(x) = \sum_{n=0}^N p_n \cdot x^n, p_n \in \mathbb{R} \right\}$, which is the set of polynomials of fixed degree.
+
+    The question is whether or not an element of this set $P$ is a vector, and the answer is a resounding no. There is nowhere any $\cdot$ or $+$ operation defined here. However, if we define
+    \begin{align*}
+        \oplus : P \times P \longrightarrow P \\
+        (p,q) \longmapsto p \oplus q: (p \oplus q)(x) := p(x) + q(x)
+    \end{align*}
+    and 
+    \begin{align*}
+        \odot : \mathbb{R} \times P \longrightarrow P \\
+        (\lambda,p) \longmapsto \lambda \odot p: (\lambda \odot p)(x) := \lambda \cdot p(x) 
+    \end{align*}
+    Now, we have indeed a vector space (because it is already known that these operations defined above satisfy the conditions in the definition of a vector space).
+    \qedwhite
+\end{example}
+
+Now, our next piece of information in the journey to define what a tensor is, is to define what a linear map from a vector space is.
+
+\subsection{Linear Maps}
+Let's begin with the definition, which is somehow very similar to the definition from linear maps in topological spaces.
+
+\begin{definition}
+    Let $(V, \oplus_V, \odot_V)$ and $(W, \oplus_W, \odot_W)$ be two vector spaces. Then a map
+    \[
+        \phi : V \longrightarrow W
+    \]
+    is called linear if
+    \begin{itemize}
+        \item[i.] $\phi(v \oplus_V w) = \phi(v) \oplus_W \phi(w)$ 
+        \item[ii.] $\phi(\lambda \odot_V v) = \lambda \odot_W \phi(v)$
+    \end{itemize}
+\end{definition}
+
+Notice, from the definition, that the addition and s-multiplication defined in $V$ and $W$ don't need to be the same. On the left-hand side of the definitions above, we are at vector space $(V, \oplus_V, \odot_V)$, while on the left side we were already taken to the target set $W$, with its $\oplus_W$ addition and $\odot_W$ s-multiplication. And also an important remark is that, in order to define or not the linearity of a map, we need to know the thorough structure of the vector spaces involved, e.g. we need to define addition and s-multiplication.
+
+\begin{example}
+    Using the same set $P$ of polynomials of fixed degree, we can define a differentiation operator
+    \begin{align*}
+        \delta: P \longrightarrow P \\
+        p \longmapsto \delta(p) := p'
+    \end{align*}
+    so $\delta$ is the derivative of the polynomial $p$. The usual rules of differentiation (sum rule and multiplication by a constant) provides us the proof that this operator is indeed linear according to the definition of a linear operator.
+    \qedwhite
+\end{example}
+
+Now, a bit of notation to make things a little less cluttered:
+
+\begin{notation}
+    The indication of a linear map can be expressed as simply
+    \[
+        \phi : V \xlongrightarrow[]{\sim} W.
+    \]
+\end{notation}
+
+Next, a theorem:
+\begin{theorem}
+    Let $(V, \oplus_V, \odot_V)$, $(W, \oplus_W, \odot_W)$, $(U, \oplus_U, \odot_U)$ be vector spaces. Now take the linear maps $\phi$ and $\psi$ such that
+    \[
+        V \xlongrightarrow[\sim]{\phi} W \xlongrightarrow[\sim]{\psi} U
+    \]
+    Then 
+    \[
+        \phi \circ \psi : V \longrightarrow U
+    \] 
+    is linear.
+\end{theorem}
+
+An immediate example of this theorem is the composition of two first-order derivatives, which is a second-order derivative. Second-order derivatives are as linear as any-order derivative.
+
+\subsection{Vector space of Homomorphisms}
+If we have two vector spaces $(V, \oplus_V, \odot_V)$, $(W, \oplus_W, \odot_W)$, $(U, \oplus_U, \odot_U)$, we can define the set of all linear maps between them, which is named the set of homomorphisms between $V$ and $W$, and it is simply defined as
+\[
+    \text{Hom}(V,W) := \{\phi : V \xlongrightarrow[]{\sim} W\}.
+\]
+The funny thing is that we can make turn this set into a vector space itself. It suffices to define the addition and multiplication for this set:
+\begin{align*}
+    \oplus_H : \text{Hom}(V,W) \times \text{Hom}(V,W) \longrightarrow \text{Hom}(V,W) \\
+    (\phi, \psi) \longmapsto \phi \oplus_H \psi
+\end{align*}
+where this new vector space $\text{Hom}(V,W)$ can inherit the addition and multiplication from its ``parent'' vector spaces, that is: 
+\[
+    (\phi \oplus_H \psi)(v) = \phi(v) \oplus_W \psi(v)
+\]
+And for s-multiplication, we have
+\begin{align*}
+    \odot : \mathbb{R} \times \text{Hom}(V,W) \longrightarrow \text{Hom}(V,W) \\
+    (\lambda,v) \longmapsto \lambda \odot_H v
+\end{align*}
+where
+\[
+    (\lambda \odot_H \phi)(v) := \lambda \odot_W \phi(v).
+\]
+therefore, $(\text{Hom}(V,W), \oplus_H, \odot_H)$ is a vector space. 
+
+\begin{example}
+    Let $\text{Hom}(P,P)$, where $P$ is the set of fixed degree polynomials. Then, $\delta \in \text{Hom}(P,P)$, as well as $\delta \circ \delta$. Also, any composition involving some multiplication and addition is an element of $\text{Hom}(P,P)$.
+    \qedwhite
+\end{example}
+
+\subsubsection{Dual spaces}
+The reason why this is a subsection of the Homomorphisms section is because this is a special case of Homomorphism, where we construct a set of all linear maps from $V$ to $\mathbb{R}$. That's it. Formally, we call this the dual space $V^*$ and we define it as follows:
+\begin{definition}
+    Let $(V, \oplus_V, \odot_V)$ and $(\mathbb{R}, +, \cdot)$ be vector spaces. Then the dual space $V^*$ is
+    \[
+        V^* : = \{ \phi : V \xlongrightarrow[]{\sim} \mathbb{R} \} = \text{Hom}(V,\mathbb{R}).
+    \]
+\end{definition}
+
+And since this is just a special case from Homomorphisms, it is immediate that $\text{Hom}(V,\mathbb{R})$ is also a vector space. A bit of terminology: an element of $V^*$ is called a covector.
+
+\begin{example}
+    Let $I : P \longrightarrow \mathbb{R}$, therefore $I \in P^*$. We can define $I$ as, for example,
+    \[
+        I(p) := \int_0^1 \dd{x} p(x),
+    \]
+    being the integral operator, which is known to be linear.
+    \qedwhite
+\end{example}
+
+Finally, we have all the ingredients necessary to introduce the notion of tensors.
+
+\subsection{Tensors}
+If you have a vector space and you consider its dual space, then you have all the building blocks necessary to construct your tensors, which consist of multilinear maps.
+
+\begin{definition}
+    Let $(V, \oplus_V, \odot_V)$ be a vector space. An $(r,s)$-tensor $T$ over $V$ is a multilinear map
+    \[
+        T : \underbrace{V^* \times ... \times V^*}_{r} \times \underbrace{V \times ... \times V }_{s} \xlongrightarrow[]{\sim} \mathbb{R}
+    \]
+\end{definition}
+
+Let's clear out what multilinearity means with an example:
+
+\begin{example}
+    If $T$ is a $(1,1)$-tensor, it means that it can have as input two entries: one covector and one vector, so
+    \[
+        T(\phi + \psi, v) = T(\phi, v) + T(\psi,v)
+    \]
+    where $\phi \in V^*$ and $v \in V$. To be multilinear means that
+    \[
+        T(\phi, v + w) = T(\phi, v) + T(\phi, w)
+    \]
+    and 
+    \[
+        T(\phi, \lambda v) = \lambda T(\phi, v).
+    \]
+    Finally,
+    \[
+        T(\phi + \psi, v + w) = T(\phi, v) + T(\phi, w) + T(\psi, v) + T(\psi, w).
+    \]
+    \qedwhite
+\end{example}
+
+Now, an example of a tensor.
+
+\begin{example}
+    Define the (0,2)-tensor
+    \[
+        g: \mathbb{P} \times \mathbb{P} \xlongrightarrow[]{\sim} \mathbb{R}
+    \]
+    where we can take
+    \[
+        (p,q) \longmapsto \int_0^1 \dd{x} p(x) q(x).
+    \]
+    \qedwhite
+\end{example}
+
+A nice piece of information is that vector and covectors are themselves tensors. The first result for covectors is immediate: $\phi \in V^* \Longleftrightarrow \phi : V \xlongrightarrow[]{\sim} \mathbb{R}$, then it is immediate that $\phi$ is a $(1,0)$-tensor.
+
+Now, for the vector, we have $v \in V = (V^*)^* \Longleftrightarrow v : V^* \xlongrightarrow[]{\sim} \mathbb{R}$, so $v$ is a $(0,1)$-tensor. Notice that the equality casually thrown there $V = (V^*)^*$ is not trivial at all, and only works for finite dimensional vector spaces. Of course we still don't know what a dimension is, but we can define it when we talk about a vector basis.
+
+\subsection{Bases}
+Basis are not very good for you. When you introduce a basis into your calculations, every result you obtain in conditioned to this basis. It means that when you choose a basis, you make an absolutely massive choice and collapse it into one: the basis you have chosen. This situation is very similar with choosing a chart for your topological space. With that being said, let's talk about basis.
+
+\begin{definition}
+    Let $(V, \oplus_V, \odot_V)$ be a vector space. A subset $B \subset V$ is called a basis if
+    \[
+        \forall \; v \in V \; \exists ! \; \text{finite} \; F \subset B: \exists ! \; (v^1,..., v^n) : v = \sum_{i=1}^n v^i f_i.
+    \]
+    where $F = \{f_k\}_{k=1}^n$.
+\end{definition}
+
+With this definition in hands, we can define what is the dimension of a vector space:
+
+\begin{definition}
+    If a vector space $(V, \oplus_V, \odot_V)$ has a basis $B \subset V$ with finitely many elements, say $d$ many, then we say that $\text{dim} V := d$.
+\end{definition}
+
+Now, a little remark on the components of a vector within a vector space with a chosen basis:
+
+\begin{remark}
+    Let $(V, \oplus_V, \odot_V)$ be a finite dimensional vector space. Having chosen a basis $e_1, ..., e_n$ of $(V, \oplus_V, \odot_V)$, we may uniquely associate 
+    \[
+        v \longmapsto (v^1, ..., v^n)
+    \]
+    which are called the components of $v$ with respect to a chosen basis. These components are such that
+    \[
+        v = v^1 e_1 +...+v^n e_n.
+    \]
+\end{remark}
+
+\subsubsection{A basis for the Dual Space}
+Having chosen the basis $(e_1, ..., e_n)$ for $V$, we can also choose a basis $(\epsilon^1, ..., \epsilon^n)$ for $V^*$. There is no reason why we couldn't choose completely independent basis for each set, but this introduces as double as much arbitrariness. Henceforth, it is desirable (and more economical) to choose the basis of the dual space based on the basis chosen for the vector space, and let them be attached somehow. 
+
+So, if $(e_1, ..., e_n)$ have been chosen, it is a nice practice to create a basis for the dual space as
+\begin{align*}
+    \epsilon^a(e_b) = \delta_b^a = \left\{
+    \begin{array}{c}
+    1, \; a = b  \\
+    0, \; a \neq b
+    \end{array}
+    \right.
+\end{align*}
+This uniquely determines the choice of $\epsilon$'s from the choice of $e$'s. In the case where the basis of the dual space $V^*$ satisfies this, we call this basis the \emph{dual basis}.
+
+\begin{example}
+    Let $P$ be the set of polynomials of fixed degree, equipped with the addition and s-multiplication, so we talk about a vector space. We choose the degree to be fixed at 3. Now, the basis to this vector space $(e_0, e_1, e_2, e_3)$ is given by $(1, x, x^2, x^3)$, so $e_a (x) := x^a$. Now, we can create the dual basis for this vector space as being
+    \[
+        \epsilon_a := \frac{1}{a!} \eval{\partial_x^a}_{x=0},
+    \]
+    where $\partial_x^a$ is the $a$th derivative with respect to $x$, and after the derivative is calculated, you evaluate it at $x=0$. It is immediately verifiable that this definition satisfies the requirements to be a dual basis.
+    \qedwhite
+\end{example}
+
+Now that we have talked about a basis, we can take a look at the components of a tensor.
+
+\subsubsection{Components of a tensor}
+The components of a tensor are defined as follows:
+
+\begin{definition}
+Let $T$ be an $(r,s)$-tensor on a finite dimensional vector space $V$, a basis $\{e_1, ...,e_n\}$ of $V$, and a dual basis $\{\epsilon^1, ..., \epsilon^n\}$ for $V^*$. Then, define the $(r + s)^{\text{dim}V}$ many real numbers
+\[
+    T^{i_1,...,i_r}_{j_1, ..., j_s} \in \mathbb{R} : = T(\epsilon^{i_1},..., \epsilon^{i_r}, e_{j_1}, ..., e_{j_s})
+\]
+where $i_1,...,i_r, j_1, ..., j_s \in \{1, ..., \text{dim}V \}$.
+\end{definition}
+
+Henceforth, the components of a $(r,s)$-tensor are defined based on the basis of the vector space $V$ and the dual vector space $V^*$, which is a natural way to define it.
+
+One really useful application of having a basis is that, once the components and the basis of the tensor are known, one can reconstruct the entire tensor. 
+
+\begin{example}
+    Let $T$ be a $(1,1)$-tensor. Then, each component of the tensor is defined as
+    \[
+        T^i_j := T(\epsilon^i, e_j)
+    \]
+    then
+    \begin{IEEEeqnarray*}{rCl}
+        T(\phi, v) & = & T \left( \sum_{i=1}^{\text{dim}V}\phi_i \epsilon^i, \sum_{j=1}^{\text{dim}V} v^j e_j \right) \\
+        & = & \sum_{i=1}^{\text{dim}V} \sum_{j=1}^{\text{dim}V} \phi_i v^j \underbrace{T(\epsilon^i, e_j)}_{T^i_j} \\
+        & = & \phi_i v^j T(\epsilon^i, e_j),
+    \end{IEEEeqnarray*}
+    \qedwhite
+\end{example}
+
+In the last line of this example I introduced the Einstein summation convention, which says that if you have an index upstairs and the same index downstairs in different components, there's an implicit summation occurring. This is possible simply because elements from basis $V$ are labeled with upstairs indices, while elements from basis $V^*$ are labeled with downstairs indices.

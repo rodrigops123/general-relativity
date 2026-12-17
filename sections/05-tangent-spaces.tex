@@ -1,0 +1,260 @@
+\section{Tangent Spaces}
+The question that leads this section is: ``what is the velocity of a curve $\gamma$ at a point $p$''? We shall define it.
+
+\subsection{Velocity}
+We shall begin with a straight auxiliary definition.
+
+\begin{definition}
+    Let $(C^{\infty}, \oplus, \odot)$ be a vector space, where 
+    \[
+        C^\infty := \{f:M\longrightarrow \mathbb{R} | \text{$f$ is smooth}\}
+    \]
+    equipped with
+    \begin{itemize}
+        \item[i.] $(f \oplus g)(p) := f(p) + g(p)$
+        \item[ii.] $(\lambda \odot g)(p) := \lambda \cdot g(p)$
+    \end{itemize}
+\end{definition}
+
+Now we can properly define a velocity:
+
+\begin{definition}[Velocity]
+    Consider a smooth manifold $(M, \mathcal{O}, \mathcal{A})$, a curve $\gamma : \mathbb{R} \longrightarrow M$ at least $C^1$, and suppose $\gamma(\lambda_0) = p$.
+    The velocity of $\gamma$ at $p$ is the linear map
+    \[
+        v_{\gamma, p} : C^\infty(M) \xlongrightarrow[]{\sim} \mathbb{R}
+    \]
+    and this velocity is defined as
+    \[
+        v_{\gamma, p}(f) := (f \circ \gamma)'(\lambda_0)
+    \]
+\end{definition}
+
+It is not straightforward to define the velocity as a linear map that depends on a smooth function $f$, but the intuition is not far: imagine that you are running along a path $\gamma$ in the real world (which in our models is described as the smooth manifold), and you experience a temperature around you, which is described by this smooth function $f$ that takes your position in the manifold and spits a real number (which is the measurement of the temperature at that location). The velocity is then how this temperature in the world in changing at that particular point $p$. The definition of the velocity is hence the directional derivative.
+
+\subsection{Tangent vector space}
+
+\begin{definition}[Tangent Space]
+    For each point $p \in M$ we can define the set ``tangent space to the point $p$'' as
+    \[
+        T_pM := \{v_{\gamma, p} | \text{$\gamma$ smooth curves}\}
+    \]
+\end{definition}
+
+\begin{remark}
+    $T_pM$ can be made into a vector space.
+\end{remark}
+
+\begin{proof}
+    The strategy here is to define $\oplus$ and $\odot$ such that when we take two vectors from $T_pM$ and add them together, the result is still in $T_pM$, and the same goes for multiplication. Since the velocities are linear maps from the (supposedly) vector space into $\mathbb{R}$, we say that their addition and multiplication is part of $\text{Hom}(C^\infty, \mathbb{R})$. Then, we define addition as
+    \begin{align*}
+        \oplus: T_pM \times T_pM \longrightarrow \text{Hom}(C^\infty, \mathbb{R}) \\
+        (v_{\gamma,p} \oplus v_{\delta,p})(f) := v_{\gamma,p}(f) + v_{\delta,p}(f),
+    \end{align*}
+    and s-multiplication as
+    \begin{align*}
+        \odot: \mathbb{R} \times T_pM \longrightarrow \text{Hom}(C^\infty, \mathbb{R}) \\
+        (\alpha \odot v_{\gamma,p})(f) := \alpha \cdot v_{\gamma,p}(f).
+    \end{align*}
+    Now we need to show that:
+    \begin{itemize}
+        \item[i.] $\exists \; \tau$ curve such that $\alpha \odot v_{\gamma,p} = v_{\tau,p}$.
+        \item[ii.] $\exists \; \sigma$ curve such that $v_{\gamma, p} \oplus v_{\gamma,p} = v_{\sigma, p}$
+    \end{itemize}
+
+    We begin with the first item on the list by defining a curve
+    \begin{align*}
+        \tau: \mathbb{R} \longrightarrow M \\
+        \lambda \longmapsto \tau(\lambda) := \gamma(\alpha \lambda + \lambda_0) = (\gamma \circ \mu_a)(\lambda),
+    \end{align*}
+    where $\mu_\alpha: \mathbb{R} \longrightarrow \mathbb{R}$ such that $ r \longmapsto \alpha \cdot r + \lambda_0$, and we claim that this curve does the trick. Now,
+    \[
+        \tau(0) = \gamma(\lambda_0) = p
+    \]
+    so
+    \[
+        v_{\tau,p}:= (f \circ \tau)'(0) = (f \circ \gamma \circ \mu_a)'(0) = \alpha (f \circ \gamma)'(\lambda_0) = \alpha \cdot v_{\gamma,p}.
+    \]
+
+    Now, for the sum, we have to commit a sin: we pick a chart $(\mathcal{U},x)$ and apply it to the two curves we define: our $\gamma$ that passes through point $p$ at parameter value $\lambda_0$, and another $\delta$ that we say passes through point $p$ at parameter value $\lambda_1$. We claim that the curve
+    \[
+        \sigma_x(\lambda) := x^{-1}\left( (x \circ \gamma)(\lambda_0 + \lambda) + (x \circ \delta)(\lambda_1 + \lambda) - (x \circ \gamma)(\lambda_0) \right) 
+    \]
+    does the trick. What we do is: we calculate the values of the curves $\gamma$ and $\delta$ at the point $p$ and return it to the manifold via $x^{-1}$, so we are applying a chart, but we return from this chart. Of course this is still ill-defined since it is chart-dependent, but we'll see in the end that the result is chart-independent. The first step is to show that the curve $\sigma_x$ passes through point $p$, which we assume that occurs at $\lambda=0$:
+    \begin{IEEEeqnarray*}{rCl}
+        \sigma_x(0) & = & x^{-1}\left( (x \circ \gamma)(\lambda_0) + (x \circ \delta)(\lambda_1) - (x \circ \gamma)(\lambda_0) \right) \\
+        & = & x^{-1}((x \circ \gamma)(\lambda_1))\\
+        & = & \gamma(\lambda_1) = p.
+    \end{IEEEeqnarray*}
+    Now, we calculate the value of $v_{\sigma_x, p}$ and check if it is indeed equal to $v_{\gamma,p} + v_{\delta,p}$:
+    \begin{IEEEeqnarray*}{rCl}
+        v_{\sigma_x, p}(f) & := & (f \circ \sigma_x)'(0) \\
+        & = & ((f \circ x^{-1}) \circ (x \circ \sigma_x))'(0).
+    \end{IEEEeqnarray*}
+    In this second line, we can insert the identity map to make things easier. Now, since $f \circ x^{-1}: \mathbb{R}^d \longrightarrow \mathbb{R}$ and $x \circ \sigma_x : \mathbb{R} \longrightarrow \mathbb{R}^d$, we use the multidimensional chain rule to assess that:
+    \begin{IEEEeqnarray*}{rCl}
+        v_{\sigma_x,p}(f) & = & (x^i \circ \sigma_x)'(0) \cdot (\partial_i(f \circ x^{-1}))(x(\sigma_x(0))).
+    \end{IEEEeqnarray*}
+    Notation makes things a little convoluted, but what is happening here is that we are taking the inner derivative first (the term with $x^i$ in it) and evaluating at the point 0, and we have to do it component-wise because the entries of $x$ are in $\mathbb{R}^d$, and then we are taking the outer derivative (the term with $x^{-1}$ in it), but since the domain is in $\mathbb{R}^d$, we have to take the partial derivative with respect to the $i$-th component, and then we evaluate at the point $x(\sigma_x(0)) = x(p)$, the chart-valued $p$. Now, plugging the definition of $\sigma_x$ in the expression above yields:
+    \begin{IEEEeqnarray*}{rCl}
+        v_{\sigma_x, p}(f) & = & (x \circ x^{-1}\left( (x \circ \gamma)(\lambda_0 + \lambda) + (x \circ \delta)(\lambda_1 + \lambda) - (x \circ \gamma)(\lambda_0) \right) )^{i'} \cdot (\partial_i(f \circ x^{-1}))(x(p)) \\
+        & = & ((x\circ \gamma)^{i'}(\lambda_0) + (x \circ \delta)^{i'}(\lambda_1))\cdot (\partial_i(f \circ x^{-1}))(x(p)) \\
+        & = & (\partial_i(f \circ x^{-1}))(x(p)) \cdot (x\circ \gamma)^{i'}(\lambda_0) + (\partial_i(f \circ x^{-1}))(x(p)) \cdot (x\circ \delta)^{i'}(\lambda_0) \\
+        & = & (f \circ x^{-1} \circ x \circ \gamma)'(\lambda_0) + (f \circ x^{-1} \circ x \circ \delta)'(\lambda_1) \\
+        & = & (f \circ \gamma)'(\lambda_0) + (f \circ \delta)'(\lambda_1) \\
+        & = & v_{\gamma,p}(f) + v_{\delta,p}(f)
+    \end{IEEEeqnarray*}
+    as we wished to proof, and there is no dependency on the chart.
+\end{proof}
+
+This proof is not just a mathematical throw up, this is actually to be used within the calculations of general relativity.
+
+\subsubsection{Components of a vector with respect to a chart}
+To know the components of a vector, we need to know the basis of the tangent space.
+Let $(\mathcal{U},x) \in \mathcal{A}_{\text{smooth}}$. Let $\gamma : \mathbb{R} \longrightarrow \mathcal{U}$, and $\gamma(0) = p$. Calculate $v_{\gamma,p} := (f \circ \gamma)'(0)$:
+%
+\begin{IEEEeqnarray*}{rCl}
+    v_{\gamma,p}(f) & := & (f \circ \gamma)'(0) \\
+    & = & ((f \circ x^{-1}) \circ (x \circ \gamma))'(0) \\
+    & = & (x^i \circ \gamma)'(0) \cdot ( \partial_i(f \circ x^{-1}))(x(p))
+\end{IEEEeqnarray*}
+%
+The first thing to notice is that the index on $\partial_i$ tells us which entry to derive by. That is, it makes no reference whatsoever to $x$, but simply says ``what ever the $i$-th entry is, derive by that.``\footnote{.This is analogous to the fact that given $f:\mathbb{R} \longrightarrow \mathbb{R}$ we define $f':\mathbb{R} \longrightarrow \mathbb{R}$ completely independently of what variable we’re using. So $\dv{f}{x}$ is not a general expression, but is a notation choice once we have decided that $x$ is our variable.}  Now this is a lot of writing and so we introduce some new notation in order to simplify it: we define:
+%
+\begin{equation*}
+    \left(\pdv{f}{x^i}\right)_p := \partial_i(f \circ x^{-1}))(x(p)), \;\;\;\;\;\;\; \dot{\gamma}^i_x(0):= (x^i \circ \gamma)'(0),
+\end{equation*}
+%
+so we can write the velocity as
+%
+\begin{equation*}
+    v_{\gamma,p} f = \dot{\gamma}^i_x(0) \cdot \left(\pdv{x^i}\right)_p f
+\end{equation*}
+%
+and, as a map, it is
+%
+\begin{equation*}
+    v_{\gamma,p} = \dot{\gamma}^i_x(0) \cdot \left(\pdv{x^i}\right)_p.
+\end{equation*}
+
+\begin{definition}[Chart-induced basis]
+    We call 
+    \[
+        \left(\pdv{x^i}\right)_p
+    \]
+    the $i$-th element of the basis of $T_pM$. 
+\end{definition}
+
+\begin{definition}[Components w.r.t. chart induced basis]
+    We call
+    \[
+        \dot{\gamma}^i_x(0)
+    \]
+    the $i$-th component of a vector in $T_pM$.
+\end{definition}
+
+Notice that these elements are all dependent of the chart $(\mathcal{U},x)$ chosen at the beginning, so we say that this basis is a chart-induced basis of $T_pM$. However, we need to show that the elements $\pdv*{x^i}$ are linearly independent.
+\begin{proof}
+    We need to proof that
+    \[
+        \lambda_i \left(\pdv{x^i}\right)_p = 0 \Longleftrightarrow \lambda_i =0 \; \forall i \in \{1,...,d\}.
+    \]
+    The trick here is to apply it to a function that we choose to be $x^j$, then
+    \begin{IEEEeqnarray*}{rCl}
+        \lambda^i \left(\pdv{x_i}\right)_p (x^j) & = & \lambda_i \partial_i(x^j \circ x^i)'(x(p)) \\
+        & = & \lambda^i \delta_i^j = \lambda^j = 0
+    \end{IEEEeqnarray*}
+    So it means that every scalar $\lambda_j$ yields zero, henceforth, these elements are linearly independent.
+\end{proof}
+
+\begin{corollary}
+    $\emph{dim} \; T_pM = d = \emph{dim} \; M$.
+\end{corollary}
+
+The last thing to point out in this subsection is some terminology. If $X \in T_pM: \exists \; \gamma:\mathbb{R} \longrightarrow \mathbb{R}: X = v_{\gamma,p}$, and also $\exists \; (X^1, ..., X^d) \in \mathbb{R}: X = X^i \pdv*{x^i}$. This is a generalization of the chart-induced basis: we can choose other basis, as well, and a chart-induced basis is not the only way to do it. We can perfectly create a basis without picking a chart.
+
+\subsubsection{Change of vector components under a change of chart}
+A vector does not change under a change of chart simply because it is defined independently of a chart. What changes are the \emph{components} of a vector. The coordinate system we choose to look at our physical problem does not change the physics of the problem. All these concepts tight together with our initial idea that both charts and bases are just fantasies of the real world (or our description of real world): they help us to make calculations because they have more structure and more tools to work with, but the ``reality'' is independent of these fantasies.
+
+Let $(\mathcal{U},x)$ and $(\mathcal{V},y)$ be overlapping charts and $p \in \mathcal{U} \cap \mathcal{V}$. Let $X \in T_pM$, then we can write this vector using the chart $x$ and, independently, write this vector using chart $y$:
+\begin{equation}\label{x=x}
+    X_{(y)}^j \left(\pdv{y^j}\right)_p = X = X_{(x)}^i \left(\pdv{x^i}\right)_p
+\end{equation}
+The question is: how these two relate to one another? (and we know they do, since the object $X$ in the middle is invariant, so there needs to be a way to go from the left-most side to the right-most side). In order to study this change of components formula, consider:
+\begin{IEEEeqnarray*}{rCl}
+    \left(\pdv{x^i}\right)_p f &:= & \partial_i (f \circ x^{-1})(x(p)) \\
+    & = & \partial_i ((f \circ y^{-1}) \circ (y \circ x^{-1}))(x(p)) \\
+    & = & \partial_i (y^{j} \circ x^{-1})(x(p)) \cdot (\partial_j(f \circ y^{-1}))(y(p)) \\
+    & =: & \left( \pdv{y^j}{x} \right)_p \cdot \left( \pdv{y^j} \right)_p f
+\end{IEEEeqnarray*}
+
+Hence, we have that
+\begin{equation*}
+    X_{(x)}^i \left( \pdv{y^j}{x^i} \right)_p \cdot \left( \pdv{y^j} \right)_p =  X_{(y)}^j \left(\pdv{y^j}\right)_p,
+\end{equation*}
+which yields, plugging back into Eq.~\eqref{x=x}, to
+\begin{equation*}
+    \left[ X^i_{(x)} \left(\pdv{y^j}{x^i}\right)_p - X^j_{(y)}\right] \left(\pdv{y^j}\right)_p = 0.
+\end{equation*}
+
+Remember that the term outside of the square brackets is a base to the vector space induced by chart $(\mathcal{V},y)$, so everything in square brackets is zero, which finally yields
+\begin{equation} \label{vector-transition}
+    X^j_{(y)}= X^i_{(x)} \left(\pdv{y^j}{x^i}\right)_p.
+\end{equation}
+%
+These are the components of the same vector (real object) when we change from one chart (fantasy) to another.
+
+\subsection{Cotangent spaces}
+It is pretty trivial, with all that has been presented, that we consider the dual space of the $T_pM$, which is denoted as $T^*_pM$:
+
+\begin{definition}[Cotangent space]
+    Let $T_pM$ be the tangent space to the point $p \in M$. The dual of this space is called the cotangent space
+    \[
+        T^*_pM := \left\{ \phi : T_pM \xlongrightarrow[]{\sim} \mathbb{R} \right\}
+    \]
+\end{definition}
+
+\begin{example}
+    Let $f \in C^\infty(M)$, we can define
+    \[
+        (\dd{f})_p : T_pM \xlongrightarrow[]{\sim} \mathbb{R}
+    \]
+    such that
+    \[
+        X \longmapsto (\dd{f})_p(X) := Xf \in \mathbb{R}.
+    \]
+    which means that $(\dd{f})_p \in T^*_p M$.
+    The map $(\dd{f})_p$ is called the gradient of $f$ at the point $p \in M$. We can calculate the components of this gradient. To calculate the components of a $(0,1)$-tensor, we do as we defined earlier, which is to apply the tensor in the coordinates of the cotangent space:
+    \begin{IEEEeqnarray*}{rCl}
+        ((\dd{f})_p)_j & := & (\dd{f})_p \left( \left( \pdv{x^j} \right)_j \right) \\
+        & = & \left( \pdv{f}{x^j} \right)_p \\
+        & = & \partial_j (f \circ x^{-1})(x(p)).
+    \end{IEEEeqnarray*}
+    \qedwhite
+\end{example}
+
+\begin{theorem}
+    Consider a chart $(\mathcal{U},x)$ and chart maps $x^i : \mathcal{U} \longrightarrow \mathbb{R}$. Then,
+    \[
+        \{(\dd{x^1})_p, ..., \dd{x^d})_p\}
+    \]
+    is the dual basis of the dual space.
+\end{theorem}
+
+\begin{proof}
+    Simply apply the gradient to the elements of the basis of $T_pM$ and we get
+    \[
+        (\dd{x^a})_p \left( \left( \pdv{x^b} \right)_p \right) = \left(\pdv{x^a}{x^b}\right)_p = \delta^a_b,
+    \]
+    which is precisely what we want.
+\end{proof}
+
+\subsubsection{Change of components of a covector under a change of chart}
+The principle is really similar to the change of coordinates of a cotangent space once we change the chart. For example, let $\omega \in T^*_pM$, then
+\[
+    \omega_{(y)j} (\dd{y^j})_p = \omega = \omega_{(x)i} (\dd{x^i})_p,
+\]
+and the rule we need to use is
+\begin{equation} \label{omega=omega}
+    \omega_{(y)j} = \left( \pdv{x^i}{y^j} \right)_p \omega_{(x)i}. 
+\end{equation}

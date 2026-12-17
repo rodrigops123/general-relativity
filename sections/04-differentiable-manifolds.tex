@@ -1,0 +1,126 @@
+\section{Differentiable Manifolds}
+Topological manifolds gives us the idea of continuity of curves that are in a topological space. Now we want somehow to associate a velocity of a curve as well. The idea of talking about differentiability of a curve is then very natural, and we want to address it now. A first question to be asked is whether or not the structure already given to a topological manifold is enough for us to talk about differentiability, and the answer is no.
+
+In order to talk about the differentiation of a curve in a topological manifold, we need to talk about charts, simply because we don't know how to differentiate a map that takes real numbers and throw them into a topological manifold, and that is precisely what a parameterized curve does:
+\[
+    \gamma : \mathbb{R} \longrightarrow M.
+\]
+The usual notion of differentiation lies in maps that takes elements from $\mathbb{R}$ into elements of $\mathbb{R}^d$, and in order to accomplish this in the context of topological manifolds, first we need to talk about charts. Of course charts are fantasies of the real world; it would be catastrophic if my notion of differentiability depended on the type of chart I chose to represent my manifold, because differentiability is a very intrinsic notion of a real-world object. To see how problematic it is, imagine a real-world sphere that I chose to represent with a differentiable chart on a Monday, but at Friday I chose to represent with a non-differentiable chart. This means that the same object---the real-world sphere---created a sharp edge during the week. All of a sudden, physics is not consistent anymore. This silly story serves to motivate us to define a kind of compatibility between charts, in a manner that they should not disagree in overlapping regions.
+
+\subsection{Compatible charts}
+Let $\mathcal{U}$ and $\mathcal{V}$ be two overlapping regions ($\mathcal{U} \cap \mathcal{V} \neq \varnothing$) of our manifold $(M, \mathcal{O})$. We can choose for each of these regions maps $x$ and $y$ such that they form charts, so we have $(\mathcal{U}, x)$ and $(\mathcal{V}, y)$. Now, while $x$ can map an overlapping region of the real-world into a chart,
+%
+\begin{equation*}
+    \mathbb{R} \xlongrightarrow[]{\gamma} \mathcal{U} \cap \mathcal{V}  \xlongrightarrow[]{x} x(\mathcal{U} \cap \mathcal{V} ) \subseteq \mathbb{R}^d
+\end{equation*}
+
+$y$ can do the same thing:
+%
+\begin{equation*}
+    \mathbb{R} \xlongrightarrow[]{\gamma} \mathcal{U} \cap \mathcal{V} \xlongrightarrow[]{y} y(\mathcal{U} \cap \mathcal{V} ) \subseteq \mathbb{R}^d
+\end{equation*}
+%
+the thing is: we can work with the composite functions $x \circ \gamma$ and $y \circ \gamma$ and their notions of differentiability because we know the domain and the image of these functions, but we need somehow to make sure that the notions established in the differentiability level by the map $x$ are not broken by the ones established by the map $y$.
+
+The way to tight these concepts together is to examine the chart transition map, given by
+\[
+    y \circ x^{-1}:\mathbb{R}^d \longrightarrow \mathbb{R}^d,
+\]
+since it gives us the opportunity to study the desired composition
+\[
+    y \circ \gamma = (y \circ x^{-1}) \circ (x \circ \gamma).
+\]
+Notice here that $x \circ \gamma : \mathbb{R} \longrightarrow \mathbb{R}^d$, and we know how to work with this. However, the first term of this composition $y \circ x^{-1}: \mathbb{R}^d \longrightarrow \mathbb{R}^d$ is, in general, only continuous (by the definition of a topological manifold). Hence, we have the composition of a (generally) continuous function with a differentiable function, and the result is (generally) a continuous function. So if we take any two charts $(\mathcal{U}, x)$, $(\mathcal{V}, y)$ and try to address the differentiability problem with no further constraints, we will fail. 
+
+Until this point, we are using any imaginable charts $(\mathcal{U},x)$, $(\mathcal{V},y)$ on the topological manifold $(M, \mathcal{O})$. In other words, we are taking $(\mathcal{U},x)$, $(\mathcal{V},y)$ from the \emph{maximal atlas} $\mathcal{A}$ of $(M, \mathcal{O})$. The concept of maximal atlas is simple: it is the set of all possible charts from a topological manifold. This is not what we want, and the set of charts need to be more restricted. Indeed, the answer is not really complicated: we just need to choose the charts that are compatible with respect to that operation. This seems a little circular, but we can finally define the compatibility of two charts.
+
+\begin{definition}
+    Two charts $(\mathcal{U},x)$, $(\mathcal{V},y)$ of a topological manifold are called $\clubsuit$-compatible if either:
+    \begin{itemize}
+        \item[(a)] $\mathcal{U} \cap \mathcal{V} = \varnothing$, or
+        \item[(b)] $\mathcal{U} \cap \mathcal{V} \neq \varnothing$ and the chart transition maps
+        \begin{align*}
+            y \circ x^{-1} : x(\mathcal{U} \cap \mathcal{V}) \subseteq \mathbb{R}^d \longrightarrow y(\mathcal{U} \cap \mathcal{V}) \subseteq \mathbb{R}^d  \\
+            x \circ y^{-1} : y(\mathcal{U} \cap \mathcal{V}) \subseteq \mathbb{R}^d \longrightarrow x(\mathcal{U} \cap \mathcal{V}) \subseteq \mathbb{R}^d 
+        \end{align*}
+        have the $\clubsuit$-property.
+    \end{itemize}
+\end{definition}
+
+\begin{definition}
+    An atlas $\mathcal{A}_\clubsuit$ is a $\clubsuit$-compatible atlas if any two charts in $\mathcal{A}_\clubsuit$ are $\clubsuit$-compatible.
+\end{definition}
+
+\begin{definition}
+    A $\clubsuit$-manifold is a triple $(M, \mathcal{O}, \mathcal{A}_\clubsuit)$.
+\end{definition}
+
+Let's take the obviously ridiculous $\clubsuit$ out of the way and say what this symbol can be in Table \ref{tab:flower}. We see that, by imposing more and more conditions on the transition functions, you get more and more restricted. Indeed, we didn't have to add any other extra structure in order to talk about differentiability of curves; what we had to do was to make a choice (hence, to add information into our already existing structure) in order to ``clean'' our atlas with bad-behaving charts. 
+
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{c|c|l}
+    $\clubsuit$ & Property known & Description \\ \hline \hline
+    $C^0$ & $C^0(\mathbb{R} \longrightarrow \mathbb{R})$ & Continuous maps with respect to $\mathcal{O}_{\text{std}}$ \\
+    $C^1$ & $C^1(\mathbb{R} \longrightarrow \mathbb{R})$ & Differentiable (once) and the result is continuous \\
+    $\vdots$ & $\vdots$ & $\vdots$ \\
+    $C^\infty$ & $C^\infty(\mathbb{R} \longrightarrow \mathbb{R})$ & Smooth manifold \\ \hline
+    \end{tabular}
+    \label{tab:flower}
+\end{table}
+
+Now, an important theorem:
+
+\begin{theorem}
+    Any $C^{k \geq 1}$-atlas $\mathcal{A}_{C^{k \geq 1}}$ contains a $C^{\infty}-atlas$.
+\end{theorem}
+
+What it means: if you can guarantee that you have an atlas with at least one $C^1$ transition function, then you can remove charts from it until you get an atlas with only smooth charts.
+
+\subsection{Diffeomorphisms}
+
+Consider the map $\phi : M \longrightarrow N$ where $M$ and $N$ are naked maps, that is, that don't have any further structure. Then, the structure-preserving maps are the bijections (which are the invertible maps). Otherwise, the map is not invertible and we can't fully recover one set from the other via the map $\phi$.
+
+\begin{example}
+    Consider the two sets $\{1,2,3\}$ and $\{a,b\}$. There is no possible map that preserves the structure of these two sets. We can map $(1,a)$ and $(2,b)$, but there's no pair for the element $3$. Hence, we would have to map 3 to either $a$ or $b$, making the map not invertible, whence not preserving set structure.
+    \qedwhite
+\end{example}
+
+We now many sets that have bijections between them: the set of natural numbers $\mathbb{N}$ have a bijection with the integers $\mathbb{Z}$, as well as with the rationals $\mathbb{Q}$, but not with the reals $\mathbb{R}$. We can now define what it means to be isomorphic:
+
+\begin{definition}
+    $M$ and $N$ are set theoretically isomorphic, and is denoted as $M \cong_{\text{set}} N$ if there is a bijection $\phi : M \longrightarrow N$.
+\end{definition}
+
+There is a multitude of ``-mophisms'', and all of them preserve a structure somehow of a set (not a naked set, but a set with more structure). The next case we talk about are homeomorphic sets.
+
+\begin{definition}
+    Consider two topological spaces $(M, \mathcal{O}_M)$, $(N, \mathcal{O}_N)$. If there is a bijection $\phi : M \longrightarrow N$, and both $\phi$ and $\phi^{-1}$ are continuous, they are said to be topologically isomorphic, or $(M, \mathcal{O}_M) \cong_{\text{top.}} (N, \mathcal{O}_N)$. This topological isomorphism is called homeomorphism.
+\end{definition}
+
+For a vector space, we can do a similiar definition:
+
+\begin{definition}
+    Consider two vector spaces $(V, \oplus_V, \odot_V)$ and $(W, \oplus_W, \odot_W)$. These vector spaces are said to be isomorphic if there is a bijection $\phi : V \longrightarrow W$ that is linear in both directions.
+\end{definition}
+
+Before the star of the section, which are diffeomorphic sets, we first need to define what are $C^\infty$ maps:
+
+\begin{definition}
+    Consider $\mathcal{U} \subset (M, \mathcal{O}_M)$ and $\mathcal{V} \subset (N, \mathcal{O}_N)$. Consider now
+    \[
+        \mathbb{R}^d \xlongleftarrow[]{x} \mathcal{U} \subseteq M \xlongrightarrow[]{\phi} \mathcal{V} \subseteq N \xlongrightarrow[]{y} \mathbb{R}^e
+    \]
+    If the transition map from $\mathbb{R}^d$ to $\mathbb{R}^e$, that is $y \circ \phi \circ x^{-1}$, is $C^\infty$, then we say that the maps are $C^\infty$.
+\end{definition}
+
+\noindent
+Now, we can define what a diffeomorphism is:
+
+\begin{definition}[Diffeomorphisms]
+    Two $C^\infty$ manifolds $(M, \mathcal{O}_M, \mathcal{A}_M)$, $(N, \mathcal{O}_N, \mathcal{A}_N)$ are said to be topologically diffeomorphic if there is a bijection $\phi : M \longrightarrow N$ such that $\phi$ and $\phi^{-1}$ are both $C^{\infty}$ maps.
+\end{definition}
+
+The idea here is that two diffeomorphic manifolds are somehow equivalent. They don't really have a shape yet, but we can guarantee at this point that they are smooth. A spear and a soccer ball are not diffeomorphic, but a soccer ball and any other smooth shape you can think of are diffeomorphic, and they are guaranteed to be diffeomorphic because if we find one $C^1$ map, then the theorem shows that we can remove charts from the atlas until the atlas is an $\mathcal{A}_\infty$ atlas.
+
+One last spooky fact is that there is uncountably finitely many number of $C^\infty$-manifolds that one can make out of a given $C^0$-manifold (if any) (up to diffeomorphism).

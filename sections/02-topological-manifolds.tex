@@ -1,0 +1,44 @@
+\section{Topological Manifolds}
+Now we can restrict even more our universe of possibilities. For spacetime physics, we may focus on a set of topological spaces $(M, \mathcal{O})$ that can be charted, in a very similar manner on how the Earth is charted in an atlas.
+
+\begin{definition}
+    A topological space $(M, \mathcal{O})$ is called a $d$-dimensional topological manifold if 
+    \[
+        \forall \; p \in M : \exists \; \mathcal{U} \in \mathcal{O} : \exists \; x : \mathcal{U} \longrightarrow x(\mathcal{U}) \subseteq \mathbb{R}^d
+    \]
+    where:
+    \begin{itemize}
+        \item $x$ is invertible: $\exists \; x^{-1}: x(\mathcal{U}) \longrightarrow \mathcal{U}$
+        \item $x$ is continuous.
+        \item $x^{-1}$ is continuous.
+    \end{itemize}
+\end{definition}
+
+Notice that the requirement of continuity for $x$ is addressable since  we have a topology for both the target and the domain set of the map $x$: the set $\mathcal{U} \subseteq M$, which has topology $\mathcal{O}$, and $\mathbb{R}^d$ has topology $\mathcal{O}_{\text{std}}$.
+
+This is fascinating. This definition is saying that, for all points in our set $M$, there is a subset $\mathcal{U} \in \mathcal{O}$, and there is a map $x$ that takes elements from this neighborhood $\mathcal{U}$ to an Euclidean $\mathbb{R}^d$ space. This accounts for the many figures showing a weird, wobbly picture with a map taking surfaces from this picture to a nice, flat space. This is what we want, for short: a topological space that, if you take a close look and focus your attention in a tiny part of it, it resembles $\mathbb{R}^d$. And this is good because that's where we know how to make physics.
+
+A bit of terminology: the tuple $(\mathcal{U}, x)$ is called a chart. And it is called a chart because there is a nice and pictorial way to look at these topological manifolds. Imagine that you are creating a map of the Earth; imagine what you need to do in order to accomplish this task: you have to take real-world objects (in here they lay in our $M$ set) and you have to make pictures of them, so you apply a map $x$ that creates this picture with certain characteristics. The key point is: there are many ways to create pictures of a real place, and these pictures do not affect at all the real place. This is precisely the relation of the chart produced by some \emph{specific} map $x$: you are making a massive choice by discarding all the other possible maps and, nevertheless, your real world (your topological space $(M, \mathcal{O})$) remains unaffected.
+
+\begin{definition}
+    An atlas $\mathcal{A}$ is a collection of charts:
+    \[
+        \mathcal{A} := \{ (\mathcal{U}_{(\alpha)}, x_{(\alpha)} | \alpha \in A \}
+    \]
+    if
+    \[
+        \bigcup_{\alpha \in A} U_\alpha = M.
+    \]
+\end{definition}
+
+Henceforth, an atlas is a collection of charts, as long as if union of the pre-images of $x$ reconstruct again the real world.
+
+\begin{definition}
+    A chart map is the map $x(p) = (x^1(p), x^2(p), ..., x^d(p))$ where each $x^i(p) := \mathcal{U} \longrightarrow \mathbb{R}$ is called a coordinate map.
+\end{definition}
+
+\subsection{Chart Transition Maps}
+
+Imagine two charts $(\mathcal{U}, x)$, and $(\mathcal{V}, y)$ with overlapping regions, that is, $\mathcal{U} \cap \mathcal{V} \neq \varnothing$. Now, take any point within the intersection of these sets. We can map them to $\mathbb{R}^d$ using either $x$ and $y$. The question here is: how can we make a transition of coordinates from $x$ to $y$, for example? And the answer is: given $p \in x(\mathcal{U \cap \mathcal{V}}) \subseteq \mathbb{R}^d$, take $x^{-1}(p) \in \mathcal{U} \cap \mathcal{V}$, and then apply the map $y$ in it to go to $y(\mathcal{U \cap \mathcal{V}}) \subseteq \mathbb{R}^d$. The whole process is then $y \circ x^{-1} := y(x^{-1}(p))$. This is called a chart transition map.
+
+Often it is desirable (or indeed the only way) to define properties of real-world objects by judging suitable conditions not on the real-world object itself, but on a chart-representative of that real world object.

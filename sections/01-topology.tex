@@ -1,0 +1,163 @@
+\section{Topology}
+The least amount of structure we can have in a spacetime theory is a topology. So we shall define it.
+
+\begin{definition}
+    Let $M$ be a set. A topology $\mathcal{O}$ is defined as a set $\mathcal{O} \subseteq \mathcal{P}(M)$\footnote{$\mathcal{P}(M)$ is called the superset of $M$, which is the set containing all the subsets of $M$.} satisfying
+    \begin{itemize}
+        \item[i.] $\varnothing \in \mathcal{O}$, and $M \in \mathcal{O}$
+        \item[ii.] $\forall \; V, U \in \mathcal{O} \Rightarrow V \cap U \in \mathcal{O}$
+        \item[iii.] $\forall \; U_\alpha \in \mathcal{O} \Rightarrow \bigcup_{\alpha \in A} U_\alpha \in \mathcal{O}$, where $A$ is a set of indices.
+    \end{itemize}
+\end{definition}
+
+\noindent
+So this is a topology. Notice that a topology is built upon a set. So, for all topology $\mathcal{O}$ there is an underlying set $M$.
+
+\begin{example}
+Take the simple set $M = \{ 1,2,3 \}$. Now, define $\mathcal{O}_1 := \{ \varnothing, \{1,2,3\} \}$. We shall proof that this is a topology:
+\begin{itemize}
+    \item[i.] Trivial
+    \item[ii.] Since $\varnothing \cap \{1,2,3\} = \varnothing \in \mathcal{O}_1$, this is satisfied.
+    \item[iii.] Since $\varnothing \cup \{1,2,3\} = \{1,2,3\} \in \mathcal{O}_1$, this is also satisfied.
+\end{itemize}
+
+Now define $\mathcal{O}_2 := \{ \varnothing, \{1\}, \{2\}, \{1,2,3\} \}$. We shall proof that this is not a topology:
+\begin{itemize}
+    \item[i.] Trivial.
+    \item[ii.] This is satisfied since $\{1,2,3\} \cap \{1\} = \{1\} \in \mathcal{O}_2$.
+    \item[iii.] Since $\{1\} \cup \{2\} = \{1,2\} \notin \mathcal{O}_2$, this is not a topology.
+\end{itemize}
+\qedwhite
+\end{example}
+
+This example shows that although there are many sets $\mathcal{O} \subseteq \mathcal{P}(M)$, not all of them can be called a topology. Now, the next example introduces two very important cases (and they are important because they are completely useless):
+
+\begin{example}
+There are two topologies that can be created over any set $M$. They are:
+\begin{enumerate}
+    \item $\mathcal{O}_{\text{discrete}} := \{\varnothing, \mathcal{P}(M) \}$
+    \item $\mathcal{O}_{\text{chaotic}} := \{\varnothing, M \}$.
+\end{enumerate}
+    \qedwhite
+\end{example}
+
+\begin{example}
+    Another important topology is what we call the standard topology, or $\mathcal{O}_{\text{std}}$. Here's the implicit definition of it:
+
+    \begin{definition}
+        Let $M = \mathbb{R}^d$, and $\mathcal{O}_{\text{std}} \subseteq \mathcal{P}(\mathbb{R}^d)$. 
+        Let a softball be 
+        \[
+            B_r(p) := \left\{ (q_1, ..., q_d) \Big| \sum_{i=1}^d (q_i - p_i)^2 < r^2 \right\} ,
+        \]
+        with $r \in \mathbb{R}^+$, $p \in \mathbb{R}^d$. We say that $\mathcal{U} \in \mathcal{O}_{\text{std}}$ iff
+        \[
+            \forall \; p \in \mathcal{U}: \exists \; r \in \mathbb{R}^+ : B_r (p) \subseteq \mathcal{U}.
+        \]
+    \end{definition}
+    \noindent
+    In other words, a set $\mathcal{U}$ is a subset of the standard topology if, and only if, for any point $p$ in $\mathcal{U}$, we can draw a circle of radius $r$ around it, and every point within this circle is still in $\mathcal{U}$.
+
+    \begin{remark}
+        This intuition is just a helper to understand the definition better. When we talk about sets, there is no structure other than a collection of elements. Although we use the terminology "softball" and "radius" to make it more friendly, there is no notion of a radius, let say distance, within a pure set.
+    \end{remark}
+\end{example}
+
+Now, a little bit of terminology:
+\begin{itemize}
+    \item $M$ is a set.
+    \item $\mathcal{O}$ is a topology, which is a set of open sets.
+    \item $(M, \mathcal{O})$ is called a topological space.
+    \item If $\mathcal{U} \in \mathcal{O}$, then $\mathcal{U}$ is an open set.
+    \item If $M \setminus A \in \mathcal{O}$, then $A$ is a closed set.
+\end{itemize}
+
+\subsection{Continuous maps}
+A map is defined as $f : M \longrightarrow N$. It means that $f$ is a rule that takes elements from set $M$ to set $N$. This question to be answered here is whether a map $f$ is continuous or not. And the answer is that it depends on the topologies chosen based on $M$ and $N$. So we shall define them as $\mathcal{O}_M$ as the topology constructed based on set $M$, and $\mathcal{O}_N$ as the topology constructed based on set $N$. Now, for the definition of continuity, we need first the definition of pre-image of a map:
+
+\begin{definition}
+    Let $f: M \longrightarrow N$, and let $V \subseteq N$. Then, we define the pre-image of $f$ as
+    \[
+        \text{preim}_f(V) := \{ m \in M | f(m) \in V \}.
+    \]
+\end{definition}
+
+Hence, the pre-image of a map are the set of all elements from $M$ that are mapped into $N$. Finally, we can define continuous maps:
+
+\begin{definition}
+    Let $(M, \mathcal{O}_M)$ and $(N, \mathcal{O}_N)$ be topological spaces. Then a map $f : M \longrightarrow N$ is called a \emph{continuous map} with respect to $\mathcal{O}_M$ and $\mathcal{O}_N$ if
+    \[
+        \forall \; V \in \mathcal{O}_N : \text{preim}_f(V) \in \mathcal{O}_M
+    \]
+\end{definition}
+
+This definition means that, a map is continuous iff the pre-images of all open sets in $N$ are open sets in $M$. Let's see an example:
+
+\begin{example}
+    Let $M = \{1,2\}$ and $N = \{1,2\}$. Then we define a map 
+    \begin{align*}
+    f:M \longrightarrow N \\
+    m \longmapsto f(m) := m
+    \end{align*}
+    that is the identity map. The underlying topologies $\mathcal{O}_M := \{ \varnothing, \{1\}, \{2\}, \{1,2\} \}$, and $\mathcal{O}_N := \{ \varnothing, \{1,2\} \}$. To check whether or not this is a continuous map, we have to look at the pre-images:
+    \begin{align*}
+        \text{preim}_f(\varnothing) = \varnothing \in \mathcal{O}_M, \\
+        \text{preim}_f(\{1,2\}) = M \in \mathcal{O}_M,
+    \end{align*}
+    then $f$ is continuous.
+
+    Now let us define the inverse identity function, which is of course is the identity function. But now, notice that
+    \begin{align*}
+    f:N \longrightarrow M \\
+    n \longmapsto f(n) := n
+    \end{align*}
+    Thinking about the underlying topologies, let's see the pre-images:
+    \begin{align*}
+        \text{preim}_{f^{-1}}(\{1\}) = \{1\} \notin \mathcal{O}_N,
+    \end{align*}
+    then $f^{-1}$ is not continuous.
+    \qedwhite
+\end{example}
+
+Henceforth, we see that even the identity function is not continuous, and the whole concept of continuity of maps is based on the underlying topologies defined for the topological spaces.
+
+\subsubsection{Composition of two continuous maps}
+Let $M \xlongrightarrow[]{f} N \xlongrightarrow[]{g} P$, but also the composition of these two functions, 
+\begin{align*}
+    f \circ g : N \longrightarrow P \\
+    m \longmapsto (g \circ f)(m) := g(f(m))
+\end{align*}
+
+Now that things are defined, we can enunciate the theorem:
+
+\begin{theorem}
+    Let $f: M \longrightarrow N$ and $g: N \longrightarrow P$ be two continuous functions. Then, the composition $f \circ g$ is also continuous.
+\end{theorem}
+
+The proof is not dificult:
+
+\begin{proof}
+    Let $V \in \mathcal{O}_P$ be a subset of the target set of the composite function, then:
+    \begin{IEEEeqnarray}{rCl}
+        \text{preim}_{g \circ f} (V) & := & \left\{ m \in M | (g \circ f)(m) \in V \right\} \nonumber \\
+        & = & \left\{ m \in M | f(m) \in \text{preim}_{g}(V) \right\} \nonumber \\
+        & = & \underbrace{\text{preim}_{f}\underbrace{(\text{preim}_{g}(V))}_{\in \mathcal{O}_N}}_{\in \mathcal{O}_M}
+    \end{IEEEeqnarray}
+    Henceforth, the composition is continuous.
+\end{proof}
+
+\subsection{Inheriting a Topology}
+Sometimes it is useful to define a topology from an already existing topological space. One particularly important way to inherit a topology when it comes to spacetime physics is described in this section. Let $M$ be a set with a topology already given, $\mathcal{O}_M$. Consider now a subset $S \subseteq M$. The question is: can one construct on $S$ a topology from $\mathcal{O}_M$ on $M$? The answer is yes, and here's how:
+
+\begin{definition}
+    The topology $\eval{\mathcal{O}}_{S} \subseteq \mathcal{P}(S)$ is said to be a subset topology when constructed like
+    \[
+        \eval{\mathcal{O}}_{S} := \{ \mathcal{U} \cap S | \mathcal{U} \in \mathcal{O}_M \}.
+    \]
+\end{definition}
+
+A result to consider is that, if we have a mapping $f$ taking elements from $M$ ($\mathcal{O}_M$) into $N$ ($\mathcal{O}_N$) that is continuous, and we have a restricted function defined as
+\[
+    \eval{f}_{S} := S \subseteq M \longrightarrow N
+\]
+then we can claim that this function is continuous if it was constructed as it was shown above (that is, if the topology from $S$ is the topology $\eval{\mathcal{O}}_{S}$).

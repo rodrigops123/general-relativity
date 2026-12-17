@@ -64,3 +64,8 @@
 
 \theoremstyle{plain}
 \newtheorem{lemma}{Lemma}
+
+% Fallbacks for older mathtools (e.g. TeX Live 2020), which lacks these arrows.
+% Newer versions keep their own definitions.
+\providecommand{\xlongrightarrow}[2][]{\xrightarrow[\;\;#1\;\;]{\;\;#2\;\;}}
+\providecommand{\xlongleftarrow}[2][]{\xleftarrow[\;\;#1\;\;]{\;\;#2\;\;}}
